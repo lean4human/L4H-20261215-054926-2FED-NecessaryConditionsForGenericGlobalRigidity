@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FED-NecessaryConditionsForGenericGlobalRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b9fc9fca4e3af83b7df293ffe8ed3e2a05151c2a5941427e27f9604a4b9412e1",
+      "source": {
+        "revision": "d61776d30fe93b67219158b843c47c4385e40552",
+        "path": "README.md",
+        "sha256": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e",
+        "authors": [
+          "Bruce Hendrickson"
+        ],
+        "locator": "p. 5, Theorem 2.4",
+        "prior_credit": "Credited to Bruce Hendrickson in Section 2 of Dubin and Peled."
+      },
+      "reading": {
+        "en": {
+          "statement": "Deleting at most $d$ vertices leaves a connected graph. After deleting any one edge, the rigidity matrix has rank $dn-\\binom{d+1}2$ at every generic placement.",
+          "title": "Connectivity and redundant rigidity from generic global rigidity",
+          "value": "The edge deletion conclusion rules out minimal rigidity at these orders."
+        },
+        "zh": {
+          "statement": "删去至多 $d$ 个顶点后图仍连通。删去任意一条边后，每个泛型实现上的刚性矩阵的秩均为 $dn-\\binom{d+1}2$。",
+          "title": "泛型全局刚性推出连通性与冗余刚性",
+          "value": "删边结论排除了这些阶数的极小刚性。"
+        }
+      }
+    }
+  }
 }
