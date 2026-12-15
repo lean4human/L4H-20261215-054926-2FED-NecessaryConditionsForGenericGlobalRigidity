@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 2.4 (Hendrickson [18]). Let G be a generically globally rigid graph in Rd on\nat least d + 2 vertices. Then G is (d + 1)-connected and G−e is d-rigid for every edge e",
+      "id": "redundantrigidity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    genericallyGlobal G d → highConnectivity G d ∧\n    ∀ e ∈ G.edgeSet, ∀ p : Fin n → Fin d → ℝ, genericPlacement p →\n      rankRigid (G.deleteEdges {e}) p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d61776d30fe93b67219158b843c47c4385e40552",
+  "reading": {
+    "en": {
+      "contribution": "The edge deletion conclusion rules out minimal rigidity at these orders.",
+      "credit": "Credited to Bruce Hendrickson in Section 2 of Dubin and Peled.",
+      "motivation": "The edge deletion conclusion rules out minimal rigidity at these orders.",
+      "statement": "Deleting at most $d$ vertices leaves a connected graph. After deleting any one edge, the rigidity matrix has rank $dn-\\binom{d+1}2$ at every generic placement.",
+      "title": "Connectivity and redundant rigidity from generic global rigidity"
+    },
+    "zh": {
+      "contribution": "删边结论排除了这些阶数的极小刚性。",
+      "credit": "Dubin 和 Peled 在第二节将此定理归于 Bruce Hendrickson。",
+      "motivation": "删边结论排除了这些阶数的极小刚性。",
+      "statement": "删去至多 $d$ 个顶点后图仍连通。删去任意一条边后，每个泛型实现上的刚性矩阵的秩均为 $dn-\\binom{d+1}2$。",
+      "title": "泛型全局刚性推出连通性与冗余刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FED-NecessaryConditionsForGenericGlobalRigidity",
+  "review_scope": {
+    "boundary_cases": "The simplex is excluded as it loses rigidity upon edge deletion.",
+    "correspondence": {
+      "conclusion": "Deleting at most $d$ vertices leaves a connected graph. After deleting any one edge, the rigidity matrix has rank $dn-\\binom{d+1}2$ at every generic placement.",
+      "correspondence": "The edge quantifier ranges over the original edge set. Vertex connectivity and edge deletion rigidity are simultaneous conclusions.",
+      "definitions": "Let $d\\ge1$ and let a simple graph have $n\\ge d+2$ vertices. At every placement in $\\mathbb R^d$ with coordinates algebraically independent over $\\mathbb Q$, the edge lengths determine all pairwise distances in the same dimension.",
+      "hypotheses": "Let $d\\ge1$ and let a simple graph have $n\\ge d+2$ vertices. At every placement in $\\mathbb R^d$ with coordinates algebraically independent over $\\mathbb Q$, the edge lengths determine all pairwise distances in the same dimension.",
+      "reviewer": "site-review-lkkFtjrvyo3WDhB2gRs6iBwA58zlIMWzYOhA60Qx17U",
+      "scope": "p. 5, Theorem 2.4",
+      "source_statement": "Theorem 2.4 (Hendrickson [18]). Let G be a generically globally rigid graph in Rd on\nat least d + 2 vertices. Then G is (d + 1)-connected and G−e is d-rigid for every edge e"
+    },
+    "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+    "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+    "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+    "preparer": "site-publication-d61776d30fe93b67219158b843c47c4385e40552",
+    "reviewer": "site-review-lkkFtjrvyo3WDhB2gRs6iBwA58zlIMWzYOhA60Qx17U",
+    "source_sha256": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e",
+    "target_digest": "b9fc9fca4e3af83b7df293ffe8ed3e2a05151c2a5941427e27f9604a4b9412e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce Hendrickson"
+    ],
+    "locator": "p. 5, Theorem 2.4",
+    "path": "README.md",
+    "prior_credit": "Credited to Bruce Hendrickson in Section 2 of Dubin and Peled.",
+    "revision": "d61776d30fe93b67219158b843c47c4385e40552",
+    "sha256": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e"
+  },
+  "source_digest": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e",
+  "sources": {
+    "README.md": {
+      "sha256": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef squaredLength {n d : ℕ} (p : Fin n → Fin d → ℝ) (u v : Fin n) :=\n  ∑ i, (p u i - p v i)^2\n\ndef determinedIn {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) (D : ℕ) :=\n  ∀ q : Fin n → Fin D → ℝ,\n    (∀ u v, G.Adj u v → squaredLength p u v = squaredLength q u v) →\n    ∀ u v, squaredLength p u v = squaredLength q u v\n\ndef genericallyGlobal {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → determinedIn G p d\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    genericallyGlobal G d → highConnectivity G d ∧\n    ∀ e ∈ G.edgeSet, ∀ p : Fin n → Fin d → ℝ, genericPlacement p →\n      rankRigid (G.deleteEdges {e}) p",
+    "state": "preparing",
+    "target_digest": "b9fc9fca4e3af83b7df293ffe8ed3e2a05151c2a5941427e27f9604a4b9412e1"
+  },
+  "target_id": "proposition"
+}
