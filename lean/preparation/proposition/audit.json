@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order bound excludes the simplex where deleting one bar can destroy rigidity.",
+      "clause": "redundantrigidity",
+      "conclusion": "The conclusion contains both the connectivity condition and generic rigidity of every one-edge deletion.",
+      "definitions": "Deleting the singleton unordered edge uses the same vertex set and the ordinary rigidity rank in the original dimension.",
+      "dependencies": "Hendrickson's necessary conditions link global rigidity with separating sets and redundant rigidity.",
+      "hypotheses": "A graph must be generically globally rigid and have at least d plus two vertices.",
+      "nonvacuity": "A complete graph on d plus two affinely general-position vertices satisfies the global rigidity premise.",
+      "quantifiers": "The assertion ranges over every dimension and order in the stated range, then over every edge and generic placement after deletion.",
+      "scope_and_credit": "The result is Hendrickson's theorem as cited in Theorem 2.4 on page five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0eb6ab44bc1ab6aa745725ad747f27321935f8acfd52e13ad87e41a6835c7814",
+  "repository": "lean4human/L4H-20261215-054926-2FED-NecessaryConditionsForGenericGlobalRigidity",
+  "reviewer_operation": "site-review-lkkFtjrvyo3WDhB2gRs6iBwA58zlIMWzYOhA60Qx17U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assertion ranges over every dimension and order in the stated range, then over every edge and generic placement after deletion. The conclusion contains both the connectivity condition and generic rigidity of every one-edge deletion. Hendrickson's necessary conditions link global rigidity with separating sets and redundant rigidity. The result is Hendrickson's theorem as cited in Theorem 2.4 on page five.",
+  "source_digest": "42936803e225d2072c04d260b35d5d62fbc98ba246839cfddefa0569384adf9e",
+  "target_id": "proposition"
+}
